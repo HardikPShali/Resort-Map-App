@@ -1,0 +1,103 @@
+.app {
+  font-family: Arial;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* centers everything */
+}
+
+/* ===== MAP CENTERING ===== */
+.map {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* IMPORTANT */
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.row {
+  display: flex;
+}
+
+.tile {
+  width: 30px;
+  height: 30px;
+  position: relative;
+  cursor: pointer;
+}
+
+.tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.available {
+  border: 2px solid lime;
+  box-sizing: border-box;
+}
+
+.booked {
+  background: rgba(255, 0, 0, 0.4);
+}
+
+/* ===== MODAL BACKDROP ===== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== MODAL BOX ===== */
+.modal {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  width: 320px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* inputs */
+.modal input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* buttons row */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+}
+
+/* buttons */
+.btn-primary {
+  background: green;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.btn-cancel {
+  background: #ccc;
+  border: none;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+}
