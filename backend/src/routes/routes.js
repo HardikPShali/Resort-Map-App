@@ -1,18 +1,30 @@
 const express = require("express");
-const router = express.Router();
-const service = require("../services/resortService");
 
-router.get("/map", (req, res) => {
-  res.json(service.getMap());
-});
+function createRoutes(store) {
+  const router = express.Router();
 
-router.post("/book", (req, res) => {
-  try {
-    const result = service.bookCabana(req.body);
-    res.json({ success: true, data: result });
-  } catch (err) {
-    res.status(400).json({ success: false, error: err.message });
-  }
-});
+  router.get("/map", (req, res) => {
+    res.json(store.getMap());
+  });
 
-module.exports = router;
+  router.get("/health", (req, res) => {
+    res.json({ ok: true });
+  });
+
+  router.post("/cabanas/:cabanaId/bookings", (req, res) => {
+    const result = store.bookCabana({
+      cabanaId: req.params.cabanaId,
+      ...req.body
+    });
+    res.status(result.ok ? 200 : result.status).json(result);
+  });
+
+  router.post("/book", (req, res) => {
+    const result = store.bookCabana(req.body);
+    res.status(result.ok ? 200 : result.status).json(result);
+  });
+
+  return router;
+}
+
+module.exports = createRoutes;

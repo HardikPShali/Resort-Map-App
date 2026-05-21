@@ -1,38 +1,21 @@
-const express = require("express");
-const cors = require("cors");
-const DB = require("./db");
+const path = require("path");
+const createApp = require("./app");
+const ResortStore = require("./db");
 
-const app = express();
-app.use(cors());
-app.use(express.json());
+const PORT = process.env.PORT || 3001;
 
-const db = new DB(
-  process.argv.includes("--map")
-    ? process.argv[process.argv.indexOf("--map") + 1]
-    : "./map.ascii",
-  process.argv.includes("--bookings")
-    ? process.argv[process.argv.indexOf("--bookings") + 1]
-    : "./bookings.json"
+function readOption(name, fallback) {
+  const index = process.argv.indexOf(`--${name}`);
+  return index === -1 ? fallback : process.argv[index + 1];
+}
+
+const store = new ResortStore(
+  readOption("map", "map.ascii"),
+  readOption("bookings", "bookings.json")
 );
 
-db.init();
+store.init();
 
-app.get("/map", (req, res) => {
-  res.json(db.getMap());
-});
-
-app.post("/book", (req, res) => {
-  const { cabanaId, room, name } = req.body;
-
-  const result = db.bookCabana(cabanaId, room, name);
-
-  if (!result.ok) {
-    return res.status(400).json(result);
-  }
-
-  res.json(result);
-});
-
-app.listen(3001, () => {
-  console.log("Backend running on http://localhost:3001");
+createApp(store).listen(PORT, () => {
+  console.log(`Backend running on http://localhost:${PORT}`);
 });
